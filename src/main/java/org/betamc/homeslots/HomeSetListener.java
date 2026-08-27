@@ -5,12 +5,13 @@ import me.zavdav.zcore.command.event.HomeSetEvent;
 import me.zavdav.zcore.player.OfflinePlayer;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.event.CustomEventListener;
-import org.bukkit.event.Event;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 
 import java.math.BigDecimal;
 
-public class HomeSetListener extends CustomEventListener {
+public class HomeSetListener implements Listener {
 
     private final HomeSlotsPlugin plugin;
 
@@ -18,13 +19,7 @@ public class HomeSetListener extends CustomEventListener {
         this.plugin = plugin;
     }
 
-    @Override
-    public void onCustomEvent(Event event) {
-        if (event instanceof HomeSetEvent) {
-            onHomeSet((HomeSetEvent) event);
-        }
-    }
-
+    @EventHandler(priority = EventPriority.LOWEST)
     private void onHomeSet(HomeSetEvent event) {
         OfflinePlayer player = event.getPlayer();
         BigDecimal cost = plugin.calculateNextHomeSlotPrice(player);

@@ -1,6 +1,7 @@
 name: HomeSlots
 version: 1.0.0
 main: org.betamc.homeslots.HomeSlotsPlugin
+depend: [ZCore]
 
 commands:
   buyhomeslot:

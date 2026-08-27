@@ -2,7 +2,6 @@ package org.betamc.homeslots;
 
 import me.zavdav.zcore.player.OfflinePlayer;
 import org.bukkit.Bukkit;
-import org.bukkit.event.Event;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.math.BigDecimal;
@@ -19,7 +18,7 @@ public class HomeSlotsPlugin extends JavaPlugin {
         storage = new HomeSlotsStorage(this);
         getCommand("buyhomeslot").setExecutor(new BuyHomeSlotCommand(this));
         getCommand("homeslots").setExecutor(new HomeSlotsCommand(this));
-        Bukkit.getPluginManager().registerEvent(Event.Type.CUSTOM_EVENT, new HomeSetListener(this), Event.Priority.Lowest, this);
+        Bukkit.getPluginManager().registerEvents(new HomeSetListener(this), this);
         Bukkit.getLogger().info("[HomeSlots] Version " + getDescription().getVersion() + " enabled.");
     }
 
