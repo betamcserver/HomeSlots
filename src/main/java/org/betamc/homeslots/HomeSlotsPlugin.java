@@ -19,6 +19,7 @@ public class HomeSlotsPlugin extends JavaPlugin {
         getCommand("buyhomeslot").setExecutor(new BuyHomeSlotCommand(this));
         getCommand("homeslots").setExecutor(new HomeSlotsCommand(this));
         Bukkit.getPluginManager().registerEvents(new HomeSetListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new ProfileMigrationListener(this), this);
         Bukkit.getLogger().info("[HomeSlots] Version " + getDescription().getVersion() + " enabled.");
     }
 

@@ -1,5 +1,5 @@
 name: HomeSlots
-version: 1.0.0
+version: ${project.version}
 main: org.betamc.homeslots.HomeSlotsPlugin
 depend: [ZCore]
 
